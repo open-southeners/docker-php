@@ -9,16 +9,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - name: Get latest release info
         id: get-release-info
-        uses: release-flow/keep-a-changelog-action/get-release-info@v1
+        uses: release-flow/keep-a-changelog-action@v3
         with:
-          release-version: latest
+          command: query
+          version: latest
 
       - name: Publish to Github releases
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           body: ${{ steps.get-release-info.outputs.release-notes }}
           # prerelease: true
